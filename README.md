@@ -110,3 +110,10 @@ print(client.search('Name~"potion"', ["Item"], fields="Name", limit=5))
 Natural next steps (the code is structured for them): a dedicated sheet
 browser with pagination, following reference links between rows, a zone-map
 viewer using the `/asset/map` endpoint, and search history / favourites.
+
+## License
+
+Released under the [MIT License](LICENSE).
+
+This is an unofficial fan project. FINAL FANTASY XIV and all related data are
+trademarks of Square Enix. Game data is provided by [XIVAPI](https://v2.xivapi.com).
