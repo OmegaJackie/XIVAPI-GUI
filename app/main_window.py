@@ -661,11 +661,13 @@ class MainWindow(QMainWindow):
         if not self._pool.waitForDone(3000):
             import sys
 
-            print(
-                "xivapi-explorer: closing while a request is still in flight; "
-                "it will finish or time out shortly.",
-                file=sys.stderr,
-            )
+            # sys.stderr is None when launched without a console (e.g. Windows
+            # pythonw.exe), so guard before writing.
+            if sys.stderr is not None:
+                sys.stderr.write(
+                    "xivapi-explorer: closing while a request is still in "
+                    "flight; it will finish or time out shortly.\n"
+                )
         from PySide6.QtWidgets import QApplication
 
         QApplication.processEvents()

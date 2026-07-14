@@ -28,24 +28,40 @@ Built with **PySide6 (Qt)**.
 
 ## Requirements
 
-- Python 3.9+
+- Python 3.9+ (on Windows, install from [python.org](https://www.python.org/downloads/)
+  and tick **"Add Python to PATH"**)
 - Internet access (the app calls `https://v2.xivapi.com`)
+
+Runs on **Windows, macOS, and Linux** (PySide6 + requests are cross-platform).
 
 ## Running
 
-### Quick start (macOS / Linux)
+### Quick start
+
+**Windows** — double-click **`run.bat`**, or from a terminal:
+
+```bat
+run.bat
+```
+
+**macOS / Linux**:
 
 ```bash
 ./run.sh
 ```
 
-This creates a `.venv`, installs dependencies, and launches the app.
+Either script creates a `.venv`, installs dependencies, and launches the app.
 
-### Manual
+### Manual (any platform)
 
 ```bash
 python3 -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+
+# activate it:
+source .venv/bin/activate        # macOS / Linux
+.venv\Scripts\activate.bat       # Windows (Command Prompt)
+.venv\Scripts\Activate.ps1       # Windows (PowerShell)
+
 pip install -r requirements.txt
 python main.py
 ```
@@ -76,7 +92,8 @@ Full reference: <https://v2.xivapi.com/docs/guides/search/>
 ```
 xivapi-explorer/
 ├── main.py                # launcher (python main.py)
-├── run.sh                 # venv bootstrap + launch
+├── run.sh                 # venv bootstrap + launch (macOS / Linux)
+├── run.bat                # venv bootstrap + launch (Windows)
 ├── requirements.txt
 ├── xivapi/                # API client (no GUI dependencies)
 │   ├── client.py          # XIVAPIClient, endpoints, error handling
